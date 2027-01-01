@@ -28,7 +28,6 @@ body,
   margin: 0;
   min-height: 100%;
   max-width: 100%;
-  overflow-x: hidden;
 }
 
 body {
@@ -40,17 +39,19 @@ body {
 button,
 input {
   font: inherit;
+  font-size: 16px;
 }
 
 button {
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .app {
   width: min(100%, 480px);
   margin: 0 auto;
   min-height: 100dvh;
-  padding: calc(16px + env(safe-area-inset-top)) 16px calc(108px + env(safe-area-inset-bottom));
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom));
 }
 
 .top,
@@ -60,7 +61,9 @@ button {
 .backup-row,
 .timer-actions,
 .timer-presets,
-.top-actions {
+.top-actions,
+.history-toggle,
+.rating-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -131,6 +134,7 @@ h3 {
   display: grid;
   gap: 16px;
   margin-top: 16px;
+  min-width: 0;
 }
 
 .safety-banner,
@@ -139,7 +143,9 @@ h3 {
 .guide-card,
 .history-list > li,
 .lift,
-.drill {
+.drill,
+.exercise-profile,
+.last-done-card {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -149,8 +155,10 @@ h3 {
 .safety-banner,
 .progress-card,
 .block,
-.guide-card {
+.guide-card,
+.exercise-profile {
   padding: 16px;
+  min-width: 0;
 }
 
 .safety-banner {
@@ -178,7 +186,10 @@ h3 {
 .complete,
 .yt-search,
 .mini-timer,
-.sheet-head button {
+.sheet-head button,
+.swap-btn,
+.text-btn,
+.filter-row button {
   min-height: 48px;
   border: 0;
   border-radius: 14px;
@@ -228,12 +239,24 @@ h3 {
   margin-top: 12px;
 }
 
+.slot-stack {
+  display: grid;
+  gap: 8px;
+}
+
 .drill {
   display: grid;
   grid-template-columns: 52px 1fr auto;
   align-items: center;
   gap: 8px;
   padding: 8px;
+}
+
+.drill-side,
+.slot-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .check {
@@ -251,7 +274,12 @@ h3 {
 }
 
 .drill-copy,
-.lift-title {
+.lift-title,
+.history-toggle,
+.history-exercise,
+.exercise-index-item,
+.similar-list button,
+.swap-option {
   display: grid;
   gap: 2px;
   width: 100%;
@@ -263,18 +291,31 @@ h3 {
 }
 
 .drill-copy span,
-.lift-title em {
+.lift-title em,
+.history-exercise span,
+.exercise-index-item span,
+.similar-list span,
+.swap-option span {
   color: var(--muted);
   font-style: normal;
   font-size: 0.92rem;
 }
 
-.mini-timer {
+.mini-timer,
+.swap-btn {
   min-width: 52px;
+  min-height: 44px;
   padding: 0 10px;
   background: #e7f2eb;
   color: var(--pine);
   font-weight: 700;
+}
+
+.swap-flag {
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--gold);
 }
 
 .superset {
@@ -290,6 +331,10 @@ h3 {
 
 .lift {
   padding: 12px;
+}
+
+.lift-head {
+  align-items: flex-start;
 }
 
 .lift-title span {
@@ -329,7 +374,9 @@ h3 {
 }
 
 .fields label,
-.custom-timer {
+.custom-timer,
+.search-field,
+.rating-note {
   display: grid;
   gap: 4px;
   font-size: 0.85rem;
@@ -337,7 +384,9 @@ h3 {
 }
 
 .fields input,
-.custom-timer input {
+.custom-timer input,
+.search-field input,
+.rating-note input {
   width: 100%;
   min-height: 48px;
   border: 1px solid var(--line);
@@ -361,17 +410,19 @@ h3 {
   transform: translateX(-50%);
   width: min(100%, 480px);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
   background: rgba(244, 240, 230, 0.94);
   backdrop-filter: blur(10px);
+  z-index: 10;
 }
 
 .tabs button {
   background: white;
   border: 1px solid var(--line);
   font-weight: 700;
+  padding: 0 4px;
 }
 
 .tabs button.is-active {
@@ -381,7 +432,7 @@ h3 {
 }
 
 .timer-chip {
-  min-height: 44px;
+  min-height: 48px;
   border: 0;
   border-radius: 14px;
   background: var(--gold);
@@ -397,8 +448,9 @@ h3 {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  z-index: 20;
+  z-index: 40;
   padding: 12px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
 }
 
 .sheet-card {
@@ -482,19 +534,35 @@ h3 {
   font-weight: 800;
 }
 
-.history-list {
+.history-list,
+.history-items,
+.exercise-index,
+.similar-list,
+.swap-list,
+.sentiment-list {
   list-style: none;
   padding: 0;
   display: grid;
   gap: 10px;
 }
 
-.history-list > li {
+.history-list > li,
+.history-items > li {
   padding: 14px;
 }
 
 .history-list p {
   margin: 4px 0 0;
+}
+
+.history-toggle,
+.history-exercise {
+  min-height: 48px;
+}
+
+.history-items > li {
+  background: #f7f3ea;
+  border-radius: 16px;
 }
 
 .weight-log {
@@ -511,21 +579,236 @@ h3 {
   margin-top: 12px;
 }
 
-.sheet {
-  z-index: 40;
-}
-
-.tabs {
-  z-index: 10;
-}
-
 .empty {
   padding: 8px 4px;
 }
 
-@media (max-width: 360px) {
+.rating {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rating-label {
+  min-width: 42px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--pine);
+  text-transform: uppercase;
+}
+
+.rating-scale {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  flex: 1;
+}
+
+.rating-scale.help {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.rating-btn {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  font-weight: 700;
+}
+
+.rating-btn.is-on {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: white;
+}
+
+.rating-btn.feel-1.is-on {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.rating-btn.feel-2.is-on {
+  background: #8a6230;
+  border-color: #8a6230;
+}
+
+.text-btn {
+  width: 100%;
+  background: #e7f2eb;
+  color: var(--pine);
+  font-weight: 700;
+}
+
+.rate-block {
+  display: grid;
+  gap: 8px;
+}
+
+.swap-default {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 12px 0;
+  font-weight: 700;
+}
+
+.swap-default input {
+  width: 22px;
+  height: 22px;
+}
+
+.swap-option,
+.exercise-index-item,
+.similar-list button {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  min-height: 64px;
+}
+
+.swap-option.is-on,
+.exercise-index-item.is-on {
+  border-color: var(--pine);
+  background: #e7f2eb;
+}
+
+.search-field {
+  margin-top: 12px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 12px 0 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filter-row button {
+  flex: 0 0 auto;
+  padding: 0 12px;
+  background: white;
+  border: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.filter-row button.is-active {
+  background: var(--pine);
+  color: white;
+  border-color: var(--pine);
+}
+
+.exercise-split {
+  display: grid;
+  gap: 16px;
+}
+
+.last-done-card {
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.sentiment-list li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.is-pain {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.is-sore {
+  color: #8a6230;
+  font-weight: 700;
+}
+
+.is-good {
+  color: var(--fairway);
+  font-weight: 700;
+}
+
+@media (max-width: 380px) {
   .fields,
-  .sets {
+  .sets,
+  .rating-scale {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rating-scale.help {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .drill.has-actions {
+    grid-template-columns: 52px 1fr;
+  }
+
+  .drill.has-actions .drill-side {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 900px) {
+  .app {
+    width: min(1180px, calc(100% - 32px));
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0 24px;
+    padding: 28px 24px 32px;
+  }
+
+  .top {
+    grid-column: 2;
+  }
+
+  .tabs {
+    position: sticky;
+    top: 28px;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    align-self: start;
+    width: auto;
+    height: fit-content;
+    grid-column: 1;
+    grid-row: 1 / span 2;
     grid-template-columns: 1fr;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--paper);
+  }
+
+  .main {
+    grid-column: 2;
+  }
+
+  .exercise-split {
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+    align-items: start;
+    min-width: 0;
+  }
+
+  .exercise-index {
+    max-height: calc(100dvh - 220px);
+    overflow: auto;
+  }
+
+  .sheet {
+    align-items: center;
+    padding: 28px;
+  }
+
+  .sheet-card {
+    width: min(100%, 560px);
+    max-height: min(86dvh, 860px);
+    border-radius: 20px;
   }
 }

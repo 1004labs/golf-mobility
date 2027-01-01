@@ -1,6 +1,6 @@
 # Golf Mobility & Strength
 
-Mobile-first progressive web app for Jonathan's club-gym plan: warm-up cardio, dynamic mobility, supersets for Sessions A–C, cool-down, and sauna.
+Phone-first progressive web app for Jonathan's club-gym plan: warm-up cardio, dynamic mobility, supersets for Sessions A–C, cool-down, and sauna. Rate each move, swap in a similar alternative, and review any exercise from the Moves tab.
 
 ## Use
 
@@ -11,7 +11,7 @@ npm run dev
 
 Open the local URL on a phone-sized viewport. On Android, use the browser menu and **Add to Home screen**.
 
-Workout checkoffs, weights, notes, and history stay in the browser (`localStorage`). Export and import a JSON backup from the Guide tab.
+Workout checkoffs, weights, notes, ratings, swaps, and history stay in the browser (`localStorage`). Export and import a JSON backup from the Guide tab. Older backups still import.
 
 ## Safety
 
