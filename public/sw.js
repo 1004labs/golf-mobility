@@ -1,4 +1,4 @@
-const CACHE = "golf-mobility-v1";
+const CACHE = "golf-mobility-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
