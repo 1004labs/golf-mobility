@@ -79,6 +79,19 @@ export default function App() {
     saveState(state);
   }, [state]);
 
+  const overlayOpen = Boolean(detailId || swapSlotId || timerOpen || confirmComplete);
+
+  useEffect(() => {
+    if (!overlayOpen) return undefined;
+    const scrollY = window.scrollY;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.scrollTo(0, scrollY);
+    };
+  }, [overlayOpen]);
+
   useEffect(() => {
     if (!running) return undefined;
     const id = window.setInterval(() => {
@@ -360,7 +373,7 @@ export default function App() {
   }
 
   return (
-    <div className={`app ${detail ? "has-detail" : ""}`}>
+    <div className="app">
       <header className="top">
         <div>
           <p className="eyebrow">Country club · 45 min + sauna</p>

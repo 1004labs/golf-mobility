@@ -790,30 +790,6 @@ h3 {
     grid-column: 2;
   }
 
-  .app.has-detail {
-    grid-template-columns: 168px minmax(0, 1fr) minmax(320px, 380px);
-  }
-
-  .app.has-detail .detail-sheet {
-    position: sticky;
-    top: 28px;
-    grid-column: 3;
-    grid-row: 1 / span 2;
-    inset: auto;
-    background: transparent;
-    padding: 0;
-    align-items: stretch;
-    height: calc(100dvh - 56px);
-  }
-
-  .app.has-detail .detail-sheet .sheet-card {
-    width: 100%;
-    max-height: none;
-    height: 100%;
-    border-radius: 20px;
-    border: 1px solid var(--line);
-  }
-
   .exercise-split {
     grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
     align-items: start;
@@ -825,7 +801,14 @@ h3 {
     overflow: auto;
   }
 
+  .sheet {
+    align-items: center;
+    padding: 28px;
+  }
+
   .sheet-card {
     width: min(100%, 560px);
+    max-height: min(86dvh, 860px);
+    border-radius: 20px;
   }
 }
